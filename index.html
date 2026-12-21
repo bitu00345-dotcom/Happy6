@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Pragati ❤️</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  font-family:'Georgia',serif;
+  background:linear-gradient(135deg,#ffb6c9,#ffcde0,#f9a8c9);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow-x:hidden;
+  padding:25px 0;
+}
+
+.heart{
+  position:fixed;
+  bottom:-30px;
+  animation:float 7s linear infinite;
+  opacity:.7;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0%{transform:translateY(0) rotate(0deg);opacity:0}
+  20%{opacity:.8}
+  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+.card{
+  width:90%;
+  max-width:420px;
+  background:#fff9fc;
+  border-radius:25px;
+  padding:32px 23px;
+  text-align:center;
+  box-shadow:0 15px 50px #b83e7050;
+  position:relative;
+  z-index:2;
+}
+
+.top{font-size:55px;animation:pulse 1.5s infinite}
+
+@keyframes pulse{
+  50%{transform:scale(1.15)}
+}
+
+h1{
+  color:#d63370;
+  margin:15px 0;
+  font-size:30px;
+}
+
+.subtitle{
+  color:#b04a75;
+  font-style:italic;
+  margin-bottom:22px;
+}
+
+p{
+  color:#654653;
+  line-height:1.8;
+  font-size:16px;
+  margin:15px 0;
+}
+
+button{
+  border:none;
+  border-radius:30px;
+  padding:13px 22px;
+  margin:9px 4px;
+  background:#e94b86;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  box-shadow:0 5px 15px #e94b8650;
+}
+
+button:hover{transform:scale(1.05)}
+
+.secondary{
+  background:#f5d3e0;
+  color:#a42d60;
+}
+
+#letter{
+  display:none;
+  border-top:1px solid #f3c4d7;
+  margin-top:22px;
+  padding-top:18px;
+  animation:appear 1s ease;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+#surprise{
+  display:none;
+  color:#d63370;
+  font-size:19px;
+  line-height:1.7;
+  margin-top:20px;
+}
+
+.footer{
+  margin-top:25px;
+  font-size:13px;
+  color:#b87992;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="top">💗</div>
+
+  <h1>Hey Pragati...</h1>
+
+  <div class="subtitle">
+    There's something I want to tell you.
+  </div>
+
+  <p>
+    Sometimes I may not express myself properly,
+    and sometimes I might make mistakes.
+  </p>
+
+  <p>
+    But that doesn't mean I don't care.
+    I genuinely never want to be the reason
+    behind your sadness.
+  </p>
+
+  <button onclick="openLetter()">
+    Open my little letter 💌
+  </button>
+
+  <div id="letter">
+
+    <h2 style="color:#d63370">Dear Pragati ❤️</h2>
+
+    <p>
+      I'm genuinely sorry for whatever happened.
+      I know that just saying sorry doesn't
+      magically make everything okay.
+    </p>
+
+    <p>
+      I don't want to justify my mistakes
+      or make you feel that your feelings
+      don't matter.
+    </p>
+
+    <p>
+      You matter to me, and so does your happiness.
+      I wish I could go back and handle things
+      a little better.
+    </p>
+
+    <p>
+      I can't promise to be perfect,
+      but I can promise to keep learning,
+      understanding and trying to do better.
+    </p>
+
+    <p>
+      No pressure to respond immediately.
+      I just wanted you to know this. 🥺
+    </p>
+
+    <button onclick="showSurprise()">
+      One last thing... 🌷
+    </button>
+
+  </div>
+
+  <div id="surprise">
+    🌸 Pragati 🌸<br><br>
+
+    If I could change one thing,
+    it would be the moments when
+    I made you feel less special.<br><br>
+
+    You deserve all the love,
+    care and happiness in the world.<br><br>
+
+    <span style="font-size:30px">❤️ 🫶 ❤️</span><br>
+
+    <b>I'm truly sorry.</b>
+  </div>
+
+  <div class="footer">
+    Made with a little love, just for you ❤️
+  </div>
+
+</div>
+
+<script>
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+}
+
+function showSurprise(){
+  document.getElementById("surprise").style.display="block";
+  document.getElementById("surprise").scrollIntoView({
+    behavior:"smooth",
+    block:"nearest"
+  });
+}
+
+function createHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML=["❤️","💕","💗","🌸","💖"][
+    Math.floor(Math.random()*5)
+  ];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(15+Math.random()*20)+"px";
+  h.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(h);
+
+  setTimeout(()=>h.remove(),10000);
+}
+
+setInterval(createHeart,450);
+</script>
+
+</body>
+</html>
